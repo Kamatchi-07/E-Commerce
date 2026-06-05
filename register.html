@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account - ShopNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(
+135deg,
+#fff5f7 0%,
+#fce7f3 45%,
+#fae8ff 100%
+);
+
+overflow:hidden;
+}
+
+
+.bg{
+position:absolute;
+width:100%;
+height:100%;
+}
+
+.blob{
+position:absolute;
+border-radius:50%;
+filter:blur(90px);
+animation:float 8s infinite ease-in-out;
+}
+
+.blob:nth-child(1){
+width:250px;
+height:250px;
+background:#ec4899;
+left:10%;
+top:10%;
+opacity:0.25;
+}
+
+.blob:nth-child(2){
+width:300px;
+height:300px;
+background:#fb7185;
+right:10%;
+bottom:10%;
+opacity:0.25;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-30px);
+}
+}
+
+
+.container{
+
+width:450px;
+
+padding:35px;
+
+background:white;
+
+backdrop-filter:blur(20px);
+
+border:1px solid #fbcfe8;
+
+border-radius:25px;
+
+box-shadow:0 15px 40px rgba(236,72,153,0.15);
+
+z-index:2;
+}
+
+
+.logo{
+text-align:center;
+margin-bottom:25px;
+}
+
+.logo i{
+font-size:55px;
+color:#ec4899;
+}
+
+.logo h1{
+color:#be185d;
+margin-top:10px;
+}
+
+.logo p{
+color:#6b7280;
+font-size:14px;
+}
+
+
+.input-group{
+margin-bottom:15px;
+}
+
+.input-group label{
+color:#374151;
+display:block;
+margin-bottom:8px;
+}
+
+.input-box{
+position:relative;
+}
+
+.input-box i{
+position:absolute;
+left:15px;
+top:50%;
+transform:translateY(-50%);
+color:#9ca3af;
+}
+
+.input-box input{
+width:100%;
+padding:14px 14px 14px 45px;
+
+border:1px solid #fbcfe8;
+outline:none;
+
+border-radius:12px;
+
+background:white;
+
+color:#374151;
+
+transition:0.3s;
+}
+
+.input-box input:focus{
+border-color:#ec4899;
+box-shadow:0 0 10px rgba(236,72,153,0.25);
+}
+
+.input-box input::placeholder{
+color:#9ca3af;
+}
+
+
+.register-btn{
+width:100%;
+margin-top:10px;
+
+padding:14px;
+
+border:none;
+
+border-radius:12px;
+
+color:white;
+
+font-size:16px;
+font-weight:600;
+
+cursor:pointer;
+
+background:linear-gradient(45deg,#ec4899,#fb7185);
+
+transition:0.3s;
+}
+
+.register-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 25px rgba(236,72,153,0.25);
+}
+
+
+.login-link{
+text-align:center;
+margin-top:20px;
+}
+
+.login-link a{
+color:#ec4899;
+text-decoration:none;
+}
+
+.login-link a:hover{
+text-decoration:underline;
+}
+
+@media(max-width:500px){
+
+.container{
+width:92%;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+    <div class="blob"></div>
+    <div class="blob"></div>
+</div>
+
+<div class="container">
+
+    <div class="logo">
+        <i class="fas fa-user-plus"></i>
+        <h1>Create Account</h1>
+        <p>Join ShopNova Today</p>
+    </div>
+
+    <form id="registerForm">
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <div class="input-box">
+                <i class="fas fa-user"></i>
+                <input
+                type="text"
+                id="name"
+                placeholder="Enter full name"
+                required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <div class="input-box">
+                <i class="fas fa-envelope"></i>
+                <input
+                type="email"
+                id="email"
+                placeholder="Enter email"
+                required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <div class="input-box">
+                <i class="fas fa-phone"></i>
+                <input
+                type="tel"
+                id="phone"
+                placeholder="Enter phone number"
+                required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <div class="input-box">
+                <i class="fas fa-lock"></i>
+                <input
+                type="password"
+                id="password"
+                placeholder="Create password"
+                required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Confirm Password</label>
+            <div class="input-box">
+                <i class="fas fa-shield-alt"></i>
+                <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm password"
+                required>
+            </div>
+        </div>
+
+        <button class="register-btn">
+            Create Account
+        </button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="index.html">Login</a>
+    </div>
+
+</div>
+
+<script>
+
+document
+.getElementById("registerForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name =
+document.getElementById("name").value;
+
+let email =
+document.getElementById("email").value;
+
+let phone =
+document.getElementById("phone").value;
+
+let password =
+document.getElementById("password").value;
+
+let confirmPassword =
+document.getElementById("confirmPassword").value;
+
+if(password !== confirmPassword){
+
+    alert("Passwords do not match");
+    return;
+}
+
+let users =
+JSON.parse(localStorage.getItem("users")) || [];
+
+let existingUser =
+users.find(user => user.email === email);
+
+if(existingUser){
+
+    alert("Email already registered");
+    return;
+}
+
+users.push({
+
+    id:Date.now(),
+
+    name:name,
+
+    email:email,
+
+    phone:phone,
+
+    password:password
+
+});
+
+localStorage.setItem(
+"users",
+JSON.stringify(users)
+);
+
+alert("Registration Successful");
+
+window.location.href =
+"index.html";
+
+});
+
+</script>
+
+</body>
+</html>

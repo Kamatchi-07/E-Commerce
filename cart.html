@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shopping Cart | ShopNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+135deg,
+#fff5f7 0%,
+#fce7f3 45%,
+#fae8ff 100%
+);
+
+color:#374151;
+min-height:100vh;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+
+background:
+radial-gradient(circle at top left,
+rgba(236,72,153,0.08),
+transparent 30%),
+
+radial-gradient(circle at bottom right,
+rgba(192,132,252,0.08),
+transparent 30%);
+
+z-index:-1;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+
+background:rgba(255,255,255,.85);
+
+backdrop-filter:blur(10px);
+
+border-bottom:1px solid #fbcfe8;
+
+position:sticky;
+top:0;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#be185d;
+}
+
+.back-btn{
+padding:10px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+color:white;
+
+background:
+linear-gradient(
+45deg,
+#ec4899,
+#fb7185
+);
+}
+
+.container{
+max-width:1200px;
+margin:40px auto;
+padding:20px;
+}
+
+.title{
+text-align:center;
+font-size:2.5rem;
+margin-bottom:30px;
+color:#be185d;
+}
+
+.cart-container{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:30px;
+}
+
+.cart-items{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.cart-card{
+display:flex;
+gap:20px;
+
+background:white;
+
+padding:20px;
+
+border-radius:20px;
+
+border:1px solid #fbcfe8;
+
+box-shadow:
+0 10px 25px rgba(236,72,153,0.08);
+}
+
+.cart-card img{
+width:150px;
+height:150px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.product-info{
+flex:1;
+}
+
+.product-info h3{
+margin-bottom:10px;
+color:#be185d;
+}
+
+.price{
+font-size:22px;
+font-weight:700;
+color:#ec4899;
+margin-bottom:10px;
+}
+
+.quantity{
+display:flex;
+align-items:center;
+gap:10px;
+margin-top:15px;
+}
+
+.qty-btn{
+width:35px;
+height:35px;
+border:none;
+border-radius:50%;
+cursor:pointer;
+font-size:18px;
+font-weight:bold;
+
+background:
+linear-gradient(
+45deg,
+#ec4899,
+#fb7185
+);
+
+color:white;
+}
+
+.remove-btn{
+margin-top:15px;
+
+padding:10px 15px;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+background:#ef4444;
+
+color:white;
+}
+
+.summary{
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+height:fit-content;
+
+border:1px solid #fbcfe8;
+
+box-shadow:
+0 10px 25px rgba(236,72,153,0.08);
+}
+
+.summary h2{
+margin-bottom:20px;
+color:#be185d;
+}
+
+.summary-item{
+display:flex;
+justify-content:space-between;
+margin:15px 0;
+}
+
+.total{
+font-size:24px;
+font-weight:700;
+color:#ec4899;
+}
+
+.checkout-btn{
+width:100%;
+
+padding:15px;
+
+margin-top:20px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+font-weight:600;
+
+color:white;
+
+background:
+linear-gradient(
+45deg,
+#ec4899,
+#fb7185
+);
+}
+
+.empty-cart{
+text-align:center;
+padding:80px 20px;
+}
+
+.empty-cart i{
+font-size:100px;
+color:#f9a8d4;
+}
+
+.empty-cart h2{
+margin-top:20px;
+color:#be185d;
+}
+
+.shop-btn{
+margin-top:20px;
+
+padding:15px 25px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+background:
+linear-gradient(
+45deg,
+#ec4899,
+#fb7185
+);
+
+color:white;
+}
+
+@media(max-width:900px){
+
+.cart-container{
+grid-template-columns:1fr;
+}
+
+.cart-card{
+flex-direction:column;
+}
+
+.cart-card img{
+width:100%;
+height:250px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+<i class="fas fa-cart-shopping"></i>
+ShopNova
+</div>
+
+<button
+class="back-btn"
+onclick="window.location.href='dashboard.html'">
+
+Continue Shopping
+
+</button>
+
+</nav>
+
+<div class="container">
+
+<h1 class="title">
+My Shopping Cart
+</h1>
+
+<div id="cartContent"></div>
+
+</div>
+
+<script>
+
+let cart =
+JSON.parse(
+localStorage.getItem("cart")
+) || [];
+
+function displayCart(){
+
+let container =
+document.getElementById("cartContent");
+
+if(cart.length===0){
+
+container.innerHTML=`
+
+<div class="empty-cart">
+
+<i class="fas fa-shopping-cart"></i>
+
+<h2>Your Cart Is Empty</h2>
+
+<button
+class="shop-btn"
+onclick="window.location.href='dashboard.html'">
+
+Shop Now
+
+</button>
+
+</div>
+
+`;
+
+return;
+
+}
+
+let total = 0;
+
+let cartHTML = `
+
+<div class="cart-container">
+
+<div class="cart-items">
+
+`;
+
+cart.forEach((item,index)=>{
+
+total += Number(item.price);
+
+cartHTML += `
+
+<div class="cart-card">
+
+<img src="${item.image}">
+
+<div class="product-info">
+
+<h3>${item.name}</h3>
+
+<div class="price">
+₹${item.price}
+</div>
+
+<p>${item.category}</p>
+
+<button
+class="remove-btn"
+onclick="removeItem(${index})">
+
+Remove
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+cartHTML += `
+</div>
+
+<div class="summary">
+
+<h2>Order Summary</h2>
+
+<div class="summary-item">
+
+<span>Items</span>
+
+<span>${cart.length}</span>
+
+</div>
+
+<div class="summary-item">
+
+<span>Delivery</span>
+
+<span>FREE</span>
+
+</div>
+
+<hr>
+
+<div class="summary-item total">
+
+<span>Total</span>
+
+<span>₹${total}</span>
+
+</div>
+
+<button
+class="checkout-btn"
+onclick="checkout()">
+
+Proceed To Checkout
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+container.innerHTML =
+cartHTML;
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+displayCart();
+
+}
+
+function checkout(){
+
+if(cart.length===0){
+
+alert("Your cart is empty");
+
+return;
+
+}
+
+window.location.href =
+"order.html";
+
+}
+
+displayCart();
+</script>
+</body>
+</html>

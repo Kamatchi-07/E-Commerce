@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Add Product | ShopNova Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+135deg,
+#fff5f7 0%,
+#fce7f3 45%,
+#fae8ff 100%
+);
+
+color:#374151;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+
+background:
+radial-gradient(
+circle at top left,
+rgba(236,72,153,0.08),
+transparent 30%
+),
+
+radial-gradient(
+circle at bottom right,
+rgba(192,132,252,0.08),
+transparent 30%
+);
+
+z-index:-1;
+}
+
+.container{
+width:100%;
+max-width:600px;
+
+background:white;
+
+border:1px solid #fbcfe8;
+
+border-radius:25px;
+
+padding:35px;
+
+box-shadow:
+0 15px 40px rgba(236,72,153,0.15);
+}
+
+.header{
+text-align:center;
+margin-bottom:25px;
+}
+
+.header i{
+font-size:60px;
+color:#ec4899;
+margin-bottom:10px;
+}
+
+.header h1{
+font-size:2rem;
+color:#be185d;
+}
+
+.header p{
+color:#6b7280;
+margin-top:5px;
+}
+
+input{
+width:100%;
+padding:14px;
+margin:10px 0;
+
+border:1px solid #fbcfe8;
+outline:none;
+
+border-radius:12px;
+
+background:#ffffff;
+
+color:#374151;
+
+font-size:15px;
+}
+
+input:focus{
+border-color:#ec4899;
+box-shadow:0 0 10px rgba(236,72,153,0.2);
+}
+
+.btn{
+width:100%;
+padding:14px;
+margin-top:15px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+font-weight:600;
+
+color:white;
+
+background:
+linear-gradient(
+45deg,
+#ec4899,
+#fb7185
+);
+
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+
+box-shadow:
+0 0 20px rgba(236,72,153,0.3);
+}
+
+.back{
+margin-top:10px;
+text-align:center;
+}
+
+.back a{
+color:#ec4899;
+text-decoration:none;
+font-weight:500;
+}
+
+.back a:hover{
+text-decoration:underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<i class="fas fa-plus-circle"></i>
+
+<h1>Add New Product</h1>
+
+<p>Admin product management panel</p>
+
+</div>
+
+<form id="productForm">
+
+<input type="text" id="name" placeholder="Product Name" required>
+
+<input type="number" id="price" placeholder="Price" required>
+
+<input type="text" id="category" placeholder="Category (Makeup, Electronics, Accessories)" required>
+
+<input type="text" id="image" placeholder="Image URL" required>
+
+<button class="btn" type="submit">
+Add Product
+</button>
+
+</form>
+
+<div class="back">
+<a href="admin-dashboard.html">← Back to Dashboard</a>
+</div>
+
+</div>
+
+<script>
+
+
+if(localStorage.getItem("adminLoggedIn") !== "true"){
+window.location.href="admin-login.html";
+}
+
+
+document.getElementById("productForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name = document.getElementById("name").value;
+let price = document.getElementById("price").value;
+let category = document.getElementById("category").value;
+let image = document.getElementById("image").value;
+
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+products.push({
+id: Date.now(),
+name,
+price: Number(price),
+category,
+image
+});
+
+localStorage.setItem("products", JSON.stringify(products));
+
+alert("Product Added Successfully 🎉");
+
+window.location.href = "admin-dashboard.html";
+
+});
+
+</script>
+</body>
+</html>

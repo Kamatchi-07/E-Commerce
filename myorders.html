@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Orders | ShopNova </title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+135deg,
+#fff5f7 0%,
+#fce7f3 45%,
+#fae8ff 100%
+);
+
+color:#374151;
+min-height:100vh;
+padding:40px 20px;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+
+background:
+radial-gradient(circle at top left,
+rgba(236,72,153,0.08),
+transparent 30%),
+
+radial-gradient(circle at bottom right,
+rgba(192,132,252,0.08),
+transparent 30%);
+
+z-index:-1;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+font-size:2.5rem;
+color:#be185d;
+}
+
+.order-card{
+background:white;
+
+border:1px solid #fbcfe8;
+
+border-radius:20px;
+
+padding:20px;
+
+margin-bottom:20px;
+
+transition:.3s;
+
+box-shadow:
+0 10px 25px rgba(236,72,153,0.08);
+}
+
+.order-card:hover{
+transform:translateY(-5px);
+
+box-shadow:
+0 15px 35px rgba(236,72,153,0.15);
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:10px;
+}
+
+.order-id{
+color:#ec4899;
+font-weight:700;
+}
+
+.status{
+padding:5px 12px;
+border-radius:20px;
+background:#22c55e;
+color:white;
+font-size:12px;
+font-weight:600;
+}
+
+.items{
+color:#6b7280;
+margin:10px 0;
+line-height:1.6;
+}
+
+.total{
+font-size:18px;
+font-weight:700;
+color:#ec4899;
+}
+
+.empty{
+text-align:center;
+padding:80px 20px;
+color:#9ca3af;
+}
+
+.empty i{
+color:#f9a8d4;
+}
+
+.btn{
+margin-top:20px;
+
+padding:12px 20px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+font-weight:600;
+
+color:white;
+
+background:
+linear-gradient(
+45deg,
+#ec4899,
+#fb7185
+);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>My Orders</h1>
+
+<div id="ordersContainer"></div>
+
+</div>
+
+<script>
+
+let orders =
+JSON.parse(localStorage.getItem("orders")) || [];
+
+let container =
+document.getElementById("ordersContainer");
+
+function displayOrders(){
+
+if(orders.length === 0){
+
+container.innerHTML = `
+
+<div class="empty">
+
+<i class="fas fa-box-open" style="font-size:80px;"></i>
+
+<h2>No Orders Yet</h2>
+
+<p>Start shopping to see your orders here</p>
+
+<button class="btn"
+onclick="window.location.href='dashboard.html'">
+
+Start Shopping
+
+</button>
+
+</div>
+
+`;
+
+return;
+
+}
+
+let html = "";
+
+orders.reverse().forEach(order =>{
+
+let itemsText = order.items.map(i => i.name).join(", ");
+
+html += `
+
+<div class="order-card">
+
+<div class="top">
+
+<div class="order-id">
+Order ID: ${order.orderId}
+</div>
+
+<div class="status">
+${order.status}
+</div>
+
+</div>
+
+<div class="items">
+<strong>Items:</strong><br>
+${itemsText}
+</div>
+
+<div class="total">
+Total: ₹${order.total}
+</div>
+
+<div style="color:#94a3b8;margin-top:10px;">
+${order.date}
+</div>
+
+</div>
+
+`;
+
+});
+
+container.innerHTML = html;
+
+}
+
+displayOrders();
+
+</script>
+</body>
+</html>

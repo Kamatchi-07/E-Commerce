@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Order Details | ShopNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+135deg,
+#fff5f7 0%,
+#fce7f3 45%,
+#fae8ff 100%
+);
+
+color:#374151;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+
+background:
+radial-gradient(circle at top left,
+rgba(236,72,153,0.08),
+transparent 30%),
+
+radial-gradient(circle at bottom right,
+rgba(192,132,252,0.08),
+transparent 30%);
+
+z-index:-1;
+}
+
+.container{
+width:100%;
+max-width:700px;
+
+background:white;
+
+backdrop-filter:blur(15px);
+
+padding:40px;
+
+border-radius:25px;
+
+border:1px solid #fbcfe8;
+
+box-shadow:0 15px 40px rgba(236,72,153,0.12);
+}
+
+.header{
+text-align:center;
+margin-bottom:30px;
+}
+
+.header i{
+font-size:60px;
+color:#ec4899;
+margin-bottom:15px;
+}
+
+.header h1{
+font-size:2.2rem;
+color:#be185d;
+}
+
+.header p{
+color:#6b7280;
+margin-top:10px;
+}
+
+
+.form-group{
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-weight:500;
+color:#374151;
+}
+
+input,
+textarea{
+width:100%;
+
+padding:14px;
+
+border:1px solid #fbcfe8;
+
+outline:none;
+
+border-radius:12px;
+
+background:white;
+
+color:#374151;
+
+font-size:15px;
+
+transition:0.3s;
+}
+
+input:focus,
+textarea:focus{
+border-color:#ec4899;
+box-shadow:0 0 10px rgba(236,72,153,0.2);
+}
+
+textarea{
+resize:none;
+height:120px;
+}
+
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+
+.btn-group{
+display:flex;
+gap:15px;
+margin-top:25px;
+}
+
+.back-btn,
+.next-btn{
+flex:1;
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+font-size:16px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:0.3s;
+}
+
+.back-btn{
+background:#f1f5f9;
+color:#374151;
+border:1px solid #e5e7eb;
+}
+
+.next-btn{
+background:linear-gradient(45deg,#ec4899,#fb7185);
+color:white;
+}
+
+.back-btn:hover,
+.next-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 25px rgba(236,72,153,0.2);
+}
+
+
+@media(max-width:768px){
+
+.row{
+grid-template-columns:1fr;
+}
+
+.container{
+padding:25px;
+}
+
+.header h1{
+font-size:1.8rem;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<i class="fas fa-map-marker-alt"></i>
+
+<h1>Shipping Details</h1>
+
+<p>Please enter your delivery information</p>
+
+</div>
+
+<form id="orderForm">
+
+<div class="form-group">
+<label>Full Name</label>
+<input
+type="text"
+id="name"
+required>
+</div>
+
+<div class="row">
+
+<div class="form-group">
+<label>Phone Number</label>
+<input
+type="tel"
+id="phone"
+required>
+</div>
+
+<div class="form-group">
+<label>Email Address</label>
+<input
+type="email"
+id="email"
+required>
+</div>
+
+</div>
+
+<div class="form-group">
+<label>Delivery Address</label>
+<textarea
+id="address"
+required></textarea>
+</div>
+
+<div class="row">
+
+<div class="form-group">
+<label>City</label>
+<input
+type="text"
+id="city"
+required>
+</div>
+
+<div class="form-group">
+<label>State</label>
+<input
+type="text"
+id="state"
+required>
+</div>
+
+</div>
+
+<div class="form-group">
+<label>Pincode</label>
+<input
+type="text"
+id="pincode"
+required>
+</div>
+
+<div class="btn-group">
+
+<button
+type="button"
+class="back-btn"
+onclick="window.location.href='cart.html'">
+
+Back To Cart
+
+</button>
+
+<button
+type="submit"
+class="next-btn">
+
+Continue To Payment
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<script>
+
+document
+.getElementById("orderForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let orderDetails = {
+
+name:
+document.getElementById("name").value,
+
+phone:
+document.getElementById("phone").value,
+
+email:
+document.getElementById("email").value,
+
+address:
+document.getElementById("address").value,
+
+city:
+document.getElementById("city").value,
+
+state:
+document.getElementById("state").value,
+
+pincode:
+document.getElementById("pincode").value
+
+};
+
+localStorage.setItem(
+"orderDetails",
+JSON.stringify(orderDetails)
+);
+
+window.location.href =
+"payment.html";
+
+});
+
+</script>
+</body>
+</html>
